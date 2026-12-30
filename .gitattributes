@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.tex binary
+*.png binary
+*.zip binary

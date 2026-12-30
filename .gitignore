@@ -1,0 +1,25 @@
+# Local archives and build output
+/dist/
+
+# Dedicated server test worlds and player data
+/.dst-*/
+/Cluster_*/
+/DoNotStarveTogether/
+/save/
+/backup/
+cluster_token.txt
+cluster.ini
+server.ini
+modoverrides.lua
+*.log
+.env
+.env.*
+
+# Editor and OS files
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,115 @@
+-- Choose the host's language once, alongside the shared style and mode names.
+local L = require("lh/i18n").Text
+local S = require("lh/session")
+
+local P = {
+    title = L("Last Hit Island", "补刀训练岛"),
+    your_style = L("My style", "我的攻击"),
+    awards = L("Last hit +%d · Deny +%d", "正补 +%d   ·   反补 +%d"),
+    stats = L("Range %s   ·   Damage %d   ·   %s", "射程 %s   ·   伤害 %d   ·   %s"),
+    ranged = L("Homing shots deal damage on impact. Travel time up to %.1f s.",
+        "追踪飞弹命中时扣血，最远距离约 %.1f 秒"),
+    melee = L("Hit at the end of the windup. Move to cancel.", "前摇结束立即命中，走位可取消前摇"),
+    minutes = L("%d min", "%d 分钟"),
+    round = L("Round   ·   %s", "每局 %s"),
+    assist_on = L("Catch-up On", "追分奖励  开"),
+    assist_off = L("Catch-up Off", "追分奖励  关"),
+    eligibility = L("Off in solo  ·  Only you vs AI  ·  Both in PvP", "单人无奖励，AI 局仅玩家，真人局双方均可"),
+    thresholds = L("Down 30/60 pts  DMG %d/%d  LH +%d/+%d  Deny +%d/+%d",
+        "落后30/60分  伤害%d/%d  正补+%d/+%d  反补+%d/+%d"),
+    solo = L("Solo Practice", "单人练习"),
+    pvp = L("PvP Duel", "PvP 真人对抗"),
+    ai_style = L("AI style", "AI 攻击"),
+    difficulty = L("Difficulty", "AI 难度"),
+    follow = L("Match Mine", "跟随"),
+    hints = {
+        easy = L("Checks current HP", "观察当前血量"),
+        normal = L("Tracks incoming shots", "预判飞行中的弹体"),
+        hard = L("Predicts hits and shots", "预判小兵出手与弹道"),
+    },
+    start_ai = L("Play vs AI", "开始 AI 对抗"),
+    exit = L("Return", "返回原处"),
+
+    -- PvP lobby
+    waiting = L("Waiting for an opponent", "等待对手加入"),
+    choose = L("Choose your attack style", "选择攻击方式并加入"),
+    invite = L("Friends can use /lh or right-click the tower", "好友右键传送塔或输入 /lh 即可加入"),
+    opponent = L("Opponent  ·  %s", "对手  ·  %s"),
+    assist_enabled = L("Catch-up on", "追分奖励开启"),
+    assist_disabled = L("Catch-up off", "追分奖励关闭"),
+    yours = L("You  ·  %s", "我方  %s"),
+    theirs = L("Opponent  ·  %s", "对方  %s"),
+    pending = L("Opponent  ·  Waiting for selection", "对方  ·  等待选择"),
+    wait_hint = L("Your opponent picks melee or ranged when joining.", "对手加入时可自行选择近战或远程"),
+    rules = L("High score wins  ·  No direct attacks  ·  Leave and lose", "积分高者胜  ·  双方无法互攻  ·  赛中离场判负"),
+    timeout = L("Time left  %d s", "剩余等待时间  %d 秒"),
+    join = L("Join", "确认加入"),
+    cancel_wait = L("Stop Waiting", "取消等待"),
+    decline = L("Decline", "暂不加入"),
+
+    -- Scoreboard and training
+    headers = {
+        L("Player", "训练方"), L("Style", "攻击"), L("LH", "正补"), L("Denies", "反补"),
+        L("Misses", "漏补"), L("LH %", "正补率"), L("Bonus", "追分奖励"), L("Score", "总积分"),
+    },
+    player = L("You", "玩家"),
+    guide = L("Click a creep or HP bar  ·  Deny below 50% HP  ·  Move to cancel",
+        "左键点小兵或血条  ·  友兵低于半血可反补  ·  移动取消前摇"),
+    tied = L("Tied", "双方持平"),
+    ahead = L("Up %d %s", "领先 %d %s"),
+    behind = L("Down %d %s", "落后 %d %s"),
+    units = {
+        points = { L("pt", "分"), L("pts", "分") },
+        hits = { L("last hit", "个正补"), L("last hits", "个正补") },
+        denies = { L("deny", "个反补"), L("denies", "个反补") },
+    },
+    boost = L("%s %d DMG LH +%d Deny +%d", "%s追分 伤害%d 正补+%d 反补+%d"),
+    you = L("You", "我方"),
+    rival = L("Rival", "对手"),
+    pvp_label = L("PvP Blue", "PvP 蓝方"),
+    ai_label = L("vs AI", "AI 对抗"),
+    solo_label = L("Solo", "单人练习"),
+    ready = L("Ready in %d", "准备  %d"),
+    wave = L("%s · Wave %d/%d", "%s · 第 %d/%d 波"),
+    next_wave = L("Next wave in %d s", "下一波  %d 秒"),
+    last_wave = L("Final wave", "最后一波"),
+
+    -- Restart votes, confirmation and results
+    restart = L("Restart", "重开"),
+    request = L("Restart Vote", "申请重开"),
+    finish = L("End", "结束"),
+    forfeit = L("Forfeit", "结束/认输"),
+    warn_end = L("End now and see results?", "提前结束本局并查看结算？"),
+    warn_forfeit = L("Forfeit and lose this round?", "确认认输？本局将判负"),
+    confirm_end = L("End Round", "确认结束"),
+    confirm_forfeit = L("Forfeit", "确认认输"),
+    keep_playing = L("Continue", "继续比赛"),
+    awaiting_vote = L("Waiting for a reply  ·  %d s", "等待对方同意  ·  %d 秒"),
+    withdraw = L("Withdraw", "撤回申请"),
+    vote_restart = L("Swap sides and restart?  ·  %d s", "对方申请换边重开  ·  %d 秒"),
+    vote_rematch = L("Swap sides for a rematch? · %d s", "对方申请换边再战  ·  %d 秒"),
+    accept_restart = L("Restart", "同意重开"),
+    accept_rematch = L("Play Again", "同意再战"),
+    reject = L("Decline", "拒绝"),
+    swap = L("A rematch swaps starting sides", "双方同意后交换出生侧"),
+    rematch = L("Rematch", "换边再战"),
+    again = L("Play Again", "重新开始"),
+    menu = L("Change Mode", "切换模式"),
+    outcomes = { L("Victory", "胜利"), L("Defeat", "落败"), L("Draw", "平局") },
+    complete = L("Round Over", "训练结束"),
+    returning = L("Returning in %d s", "%d 秒后返程"),
+    score = L("Score  %d", "总积分  %d"),
+    reasons = {
+        [0] = L("Time's up", "正常结束"),
+        [S.EARLY] = L("Ended early", "提前结束"),
+        [S.RESIGNED] = L("You forfeited", "我方认输"),
+        [S.OPPONENT_RESIGNED] = L("Opponent forfeited", "对手认输"),
+    },
+    summary = L("%s   ·   Time played %s", "%s   ·   用时 %s"),
+}
+
+function P.Waves(count)
+    return string.format(L(count == 1 and "%d wave" or "%d waves", "共 %d 波"), count)
+end
+
+return P
